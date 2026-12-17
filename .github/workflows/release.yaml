@@ -106,7 +106,7 @@ jobs:
         run: ./gradlew publishAggregationToCentralPortal
 
       - name: Create release
-        uses: softprops/action-gh-release@v3.0.3
+        uses: softprops/action-gh-release@v3.0.5
         if: github.ref_type == 'tag'
         with:
           generate_release_notes: true
