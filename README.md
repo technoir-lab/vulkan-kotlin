@@ -9,7 +9,7 @@ exceptions and integration with the Kotlin ecosystem.
 
 ## Requirements
 
-* Kotlin 2.4.0 or later
+* Kotlin 2.5.0 or later
 * Vulkan 1.4 or later
 
 ## Getting Started
