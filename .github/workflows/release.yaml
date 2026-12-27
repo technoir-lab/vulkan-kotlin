@@ -21,27 +21,27 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: corretto
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-provider: basic
 
       - name: Set up GCP Gradle build cache
-        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@v1.2.1
+        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Set up KMP
-        uses: technoir-lab/actions/setup-kotlin-multiplatform@v1.2.1
+        uses: technoir-lab/actions/setup-kotlin-multiplatform@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Install Vulkan SDK
-        uses: technoir-lab/install-vulkan-sdk@v1.4.1
+        uses: technoir-lab/install-vulkan-sdk@96496738af50493396eff848b1492b5f3a3c84b7 # v1.4.1
         with:
           version: ${{ env.VULKAN_SDK_VERSION }}
           components: com.lunarg.vulkan.volk
@@ -62,27 +62,27 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: corretto
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-provider: basic
 
       - name: Set up GCP Gradle build cache
-        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@v1.2.1
+        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Set up KMP
-        uses: technoir-lab/actions/setup-kotlin-multiplatform@v1.2.1
+        uses: technoir-lab/actions/setup-kotlin-multiplatform@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Install Vulkan SDK
-        uses: technoir-lab/install-vulkan-sdk@v1.4.1
+        uses: technoir-lab/install-vulkan-sdk@96496738af50493396eff848b1492b5f3a3c84b7 # v1.4.1
         with:
           version: ${{ env.VULKAN_SDK_VERSION }}
           components: com.lunarg.vulkan.volk
@@ -106,7 +106,7 @@ jobs:
         run: ./gradlew publishAggregationToCentralPortal
 
       - name: Create release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         if: github.ref_type == 'tag'
         with:
           generate_release_notes: true
@@ -127,30 +127,30 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 25
           distribution: corretto
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-provider: basic
 
       - name: Set up GCP Gradle build cache
-        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@v1.2.1
+        uses: technoir-lab/actions/setup-gcp-gradle-build-cache@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Set up KMP
-        uses: technoir-lab/actions/setup-kotlin-multiplatform@v1.2.1
+        uses: technoir-lab/actions/setup-kotlin-multiplatform@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 
       - name: Install Vulkan SDK
-        uses: technoir-lab/install-vulkan-sdk@v1.4.1
+        uses: technoir-lab/install-vulkan-sdk@96496738af50493396eff848b1492b5f3a3c84b7 # v1.4.1
         with:
           version: ${{ env.VULKAN_SDK_VERSION }}
           components: com.lunarg.vulkan.volk
@@ -160,10 +160,10 @@ jobs:
         run: make docs
 
       - name: Upload documentation
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: vulkan-kotlin/build/dokka/html
 
       - name: Deploy documentation to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
